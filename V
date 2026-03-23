@@ -1,0 +1,120 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+
+local function decryptKey()
+    local bytes = {86,111,105,100,84,114,97,99,101,114,90,75,81} -- 
+    local key = ""
+    for _, v in ipairs(bytes) do
+        key = key .. string.char(v)
+    end
+    return key
+end
+-- ===========================================================================
+
+-- Create clean GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "VoidTraceKeySystem"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "Main"
+MainFrame.Size = UDim2.new(0, 320, 0, 220)
+MainFrame.Position = UDim2.new(0.5, -160, 0.5, -110)
+MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = ScreenGui
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 12)
+UICorner.Parent = MainFrame
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.BackgroundTransparency = 1
+Title.Text = "🔑 VoidTracer Key System"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 22
+Title.Font = Enum.Font.GothamBold
+Title.Parent = MainFrame
+
+local TextBox = Instance.new("TextBox")
+TextBox.Size = UDim2.new(0.9, 0, 0, 50)
+TextBox.Position = UDim2.new(0.05, 0, 0.35, 0)
+TextBox.PlaceholderText = "Paste key here..."
+TextBox.Text = ""
+TextBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextBox.BackgroundColor3 = Color3.fromRGB(40, 40, 55)
+TextBox.TextSize = 18
+TextBox.Font = Enum.Font.Gotham
+TextBox.Parent = MainFrame
+
+local TextBoxCorner = Instance.new("UICorner")
+TextBoxCorner.CornerRadius = UDim.new(0, 8)
+TextBoxCorner.Parent = TextBox
+
+local VerifyButton = Instance.new("TextButton")
+VerifyButton.Size = UDim2.new(0.9, 0, 0, 45)
+VerifyButton.Position = UDim2.new(0.05, 0, 0.68, 0)
+VerifyButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+VerifyButton.Text = "✅ VERIFY KEY"
+VerifyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+VerifyButton.TextSize = 20
+VerifyButton.Font = Enum.Font.GothamBold
+VerifyButton.Parent = MainFrame
+
+local ButtonCorner = Instance.new("UICorner")
+ButtonCorner.CornerRadius = UDim.new(0, 8)
+ButtonCorner.Parent = VerifyButton
+
+-- Status label
+local Status = Instance.new("TextLabel")
+Status.Size = UDim2.new(1, 0, 0, 30)
+Status.Position = UDim2.new(0, 0, 0.92, 0)
+Status.BackgroundTransparency = 1
+Status.Text = ""
+Status.TextColor3 = Color3.fromRGB(255, 50, 50)
+Status.TextSize = 16
+Status.Font = Enum.Font.Gotham
+Status.Parent = MainFrame
+
+-- Verify logic
+VerifyButton.MouseButton1Click:Connect(function()
+    local input = TextBox.Text
+    local realKey = decryptKey()   -- only decrypted when you press button
+    
+    if input == realKey then
+        Status.Text = "✅ Key accepted! Loading script..."
+        Status.TextColor3 = Color3.fromRGB(0, 255, 100)
+        
+        wait(0.8)           -- small delay so you see the message
+        ScreenGui:Destroy()
+        
+
+       loadstring(game:HttpGet("https://pastebin.com/raw/SQ7WMPbr"))()
+
+        
+        -- If you want your script in a separate function:
+        local function MainScript()
+            -- ←←← PUT ALL YOUR CODE INSIDE HERE ←←←
+            warn("✅ VoidTracer full script is now running!")
+            -- game.StarterGui:SetCore("SendNotification", {Title = "VoidTracer"; Text = "Loaded successfully!"; Duration = 5;})
+        end
+        MainScript()   -- ← this line runs your script
+        
+    else
+        Status.Text = "❌ Wrong key! Try again."
+        Status.TextColor3 = Color3.fromRGB(255, 80, 80)
+        TextBox.Text = ""
+    end
+end)
+
+-- Optional: Press Enter in textbox also verifies
+TextBox.FocusLost:Connect(function(enterPressed)
+    if enterPressed then
+        VerifyButton.MouseButton1Click:Fire()
+    end
+end)
+
